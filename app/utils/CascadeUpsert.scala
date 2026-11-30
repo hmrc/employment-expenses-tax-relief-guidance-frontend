@@ -45,7 +45,6 @@ class CascadeUpsert {
       cacheMap
     } else {
       val keysToRemove = orderedIdentifiers.dropWhile(_ != key)
-
       cacheMap.copy(data = cacheMap.data.view.filterKeys(s => !keysToRemove.map(_.toString).contains(s)).toMap)
     }
 
@@ -56,8 +55,8 @@ class CascadeUpsert {
     ClaimingForId,
     ClaimAnyOtherExpenseId,
     ClaimantId,
-    WillPayTaxId,
     PaidTaxInRelevantYearId,
+    WillPayTaxId,
     RegisteredForSelfAssessmentId,
     ClaimingOverPayAsYouEarnThresholdId,
     EmployerPaidBackAnyExpensesId,
