@@ -48,6 +48,8 @@ class ClaimingForController @Inject() (
   def onPageLoad: Action[AnyContent] = getData { request =>
     given OptionalDataRequest[AnyContent] = request
     val form                              = formProvider()
+    val selectedValues =
+      request.userAnswers.flatMap(_.claimingFor).getOrElse(List.empty)
     val preparedForm = request.userAnswers.flatMap(_.claimingFor) match {
       case None        => form
       case Some(value) => form.fill(value.toSet)
@@ -58,7 +60,7 @@ class ClaimingForController @Inject() (
       case Some(false)       => true
     }
 
-    Ok(view(preparedForm, backLinkEnabled))
+    Ok(view(preparedForm, backLinkEnabled, selectedValues))
   }
 
   def onSubmit: Action[AnyContent] = getData.async { request =>
