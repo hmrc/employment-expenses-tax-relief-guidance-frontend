@@ -28,7 +28,18 @@
     appConfig: FrontendAppConfig
 )
 
-@(form: Form[?], backLinkEnabled: Boolean = false)(using request: Request[?], messages: Messages)
+@(form: Form[?], backLinkEnabled: Boolean = false,  selectedValues: List[ClaimingFor] = List.empty)(using request: Request[?], messages: Messages)
+
+@checkboxOptions = @{
+    ClaimingFor.options(
+        appConfig.onlineJourneyShutterEnabled,
+        appConfig.freOnlyJourneyEnabled
+    ).map { item =>
+            item.copy(
+            checked = selectedValues.contains(ClaimingFor.mappings(item.value))
+        )
+    }
+}
 
 @layout(
     pageTitle = s"${errorPrefix(form)} ${messages(s"claimingFor.title")}",
@@ -59,7 +70,7 @@
                 ))
             )),
             name = "value",
-            items = ClaimingFor.options(appConfig.onlineJourneyShutterEnabled, appConfig.freOnlyJourneyEnabled),
+            items = checkboxOptions,
             errorMessage = form.errors.headOption.map(err => ErrorMessage(
                 content = Text(messages(err.message, err.args *)),
                 visuallyHiddenText = Some(messages("error.inline.prefix"))

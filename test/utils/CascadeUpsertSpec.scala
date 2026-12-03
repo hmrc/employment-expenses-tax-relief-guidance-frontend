@@ -114,6 +114,7 @@ class CascadeUpsertSpec extends SpecBase {
           ClaimingForId.toString,
           ClaimAnyOtherExpenseId.toString,
           ClaimantId.toString,
+          PaidTaxInRelevantYearId.toString,
           WillPayTaxId.toString
         )
       }
@@ -127,7 +128,6 @@ class CascadeUpsertSpec extends SpecBase {
             ClaimingForId.toString,
             ClaimAnyOtherExpenseId.toString,
             ClaimantId.toString,
-            WillPayTaxId.toString,
             PaidTaxInRelevantYearId.toString
           )
       }

@@ -60,7 +60,7 @@
                 @for(input <- inputs) {
                     @if(input != inputs.last) {
                         <div class="govuk-radios__item">
-                            <input class="govuk-radios__input" id="@{input.id}" name="@{field.id}" type="radio" value="@{input.value}">
+                            <input class="govuk-radios__input" id="@{input.id}" name="@{field.id}" type="radio" value="@{input.value}" @if(field.value.contains(input.value)){checked}>
                             <label class="govuk-label govuk-radios__label" for="@{input.id}">
                                 @input.message.html
                             </label>
@@ -69,7 +69,7 @@
                 }
                 <div class="govuk-radios__divider">@messages("site.or")</div>
                 <div class="govuk-radios__item">
-                    <input class="govuk-radios__input" id="@{inputs.last.id}" name="@{field.id}" type="radio" value="@{inputs.last.value}">
+                    <input class="govuk-radios__input" id="@{inputs.last.id}" name="@{field.id}" type="radio" value="@{inputs.last.value}" @if(field.value.contains(inputs.last.value)){checked}>
                     <label class="govuk-label govuk-radios__label" for="@{inputs.last.id}">
                         @inputs.last.message.html
                     </label>
