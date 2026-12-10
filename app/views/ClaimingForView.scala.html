@@ -43,7 +43,7 @@
 
 @layout(
     pageTitle = s"${errorPrefix(form)} ${messages(s"claimingFor.title")}",
-    backLinkEnabled = backLinkEnabled
+    hideBackLink = true
 ) {
     @errorSummary(form.errors, Some("claimingFor.homeWorking"))
 

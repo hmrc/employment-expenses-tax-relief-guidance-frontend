@@ -25,7 +25,8 @@
 @(
     pageTitle: String,
     backLinkEnabled: Boolean = true,
-    timeoutEnabled: Boolean = true
+    timeoutEnabled: Boolean = true,
+    hideBackLink: Boolean = false
 )(contentBlock: Html)(using request: RequestHeader, messages: Messages)
 
 @headBlock = {
@@ -37,6 +38,13 @@
             keepAliveButtonText = Some(Messages("timeout.continue")),
             signOutButtonText = Some(Messages("timeout.exit"))
         )
+    }
+    @if(hideBackLink) {
+    <style>
+        .govuk-back-link {
+            display: none !important;
+        }
+    </style>
     }
 }
 
@@ -58,4 +66,6 @@
         isWelshTranslationAvailable = true,
         backLink = if(backLinkEnabled) Some(BackLink.mimicsBrowserBackButtonViaJavaScript) else None,
     )
-)(content)
+)(
+content
+)
